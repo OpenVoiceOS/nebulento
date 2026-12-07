@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.7a1](https://github.com/OpenVoiceOS/nebulento/tree/0.10.7a1) (2026-12-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/nebulento/compare/0.10.6a1...0.10.7a1)
+
+**Merged pull requests:**
+
+- fix: no upper bound on our own packages [\#60](https://github.com/OpenVoiceOS/nebulento/pull/60) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.10.6a1](https://github.com/OpenVoiceOS/nebulento/tree/0.10.6a1) (2026-10-11)
 
 [Full Changelog](https://github.com/OpenVoiceOS/nebulento/compare/0.10.5a1...0.10.6a1)
