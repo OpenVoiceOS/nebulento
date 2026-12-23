@@ -141,7 +141,7 @@ The primary language. One `IntentContainer` is created for this language. Read f
 | Default | `[]` |
 | Source | `nebulento/opm.py:60-63` |
 
-Additional languages to support. One `IntentContainer` is created per language. Skills that register intents with a `lang` field matching a secondary language are handled by the corresponding container. Intents registered with a language not in this list (or not close enough by `langcodes.closest_match`) are silently ignored.
+Additional languages to support. One `IntentContainer` is created per language. Skills that register intents with a `lang` field matching a secondary language are handled by the corresponding container. Intents registered with a language not in this list (or not close enough by `ovos_spec_tools.closest_lang`) are silently ignored.
 
 Read from the top-level `ovos_config.config.Configuration()`.
 

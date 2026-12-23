@@ -94,7 +94,7 @@ container.add_intent("my_intent", samples)
 }
 ```
 
-The plugin normalises tags via `ovos_utils.lang.standardize_lang_tag` and uses `langcodes.closest_match` at query time with a score threshold of 10. Tags that are too distant are rejected. Use the canonical BCP-47 form (e.g. `"en-US"` not `"english"`).
+The plugin normalises tags via `ovos_spec_tools.standardize_lang` and uses `ovos_spec_tools.closest_lang` at query time with a largest distance of 10. Tags that are too distant are rejected. Use the canonical BCP-47 form (e.g. `"en-US"` not `"english"`).
 
 ---
 
