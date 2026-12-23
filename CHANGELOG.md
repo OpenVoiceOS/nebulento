@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.8a1](https://github.com/OpenVoiceOS/nebulento/tree/0.10.8a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/nebulento/compare/0.10.7a1...0.10.8a1)
+
+**Merged pull requests:**
+
+- fix: drop the unused langcodes dependency [\#62](https://github.com/OpenVoiceOS/nebulento/pull/62) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.10.7a1](https://github.com/OpenVoiceOS/nebulento/tree/0.10.7a1) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/nebulento/compare/0.10.6a1...0.10.7a1)
