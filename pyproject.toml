@@ -29,7 +29,6 @@ ovos = [
     "ovos-plugin-manager>=2.3.0a1",
     "ovos-utils",
     "ovos-workshop>=2.0.1a1",
-    "langcodes",
 ]
 benchmark = [
     "padaos",
@@ -45,7 +44,6 @@ dev = [
     "ovos-plugin-manager>=2.3.0a1",
     "ovos-utils",
     "ovos-workshop>=2.0.1a1",
-    "langcodes",
     # test/test_ovoscope_e2e.py and test/end2end pass skill_id to the
     # ovoscope helpers; 1.8.1a1 is the first release that accepts it
     "ovoscope>=1.8.1a1",

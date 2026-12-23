@@ -134,7 +134,7 @@ When `mycroft.skills.train` is received, the plugin emits `mycroft.skills.traine
 `NebulentoPipeline.calc_intent(utterances, lang, message)`:
 
 1. Filters out utterances exceeding `max_words` tokens (default 50).
-2. Resolves the closest matching language container via `langcodes.closest_match`.
+2. Resolves the closest matching language container via `ovos_spec_tools.closest_lang`.
 3. Scores each utterance via the cached `_calc_nebulento_intent` function.
 4. Returns the result with the highest confidence.
 
@@ -218,7 +218,7 @@ See [Configuration](configuration.md) for the full key reference.
 
 The plugin creates one `IntentContainer` per language listed in the OVOS configuration. The primary `lang` is always included. Any language in `secondary_langs` that is not already in the list is added.
 
-At query time, `langcodes.closest_match` is used to find the container whose BCP-47 tag is closest to the requested language. A match score ≥ 10 is treated as "no matching container" and returns `None`.
+At query time, `ovos_spec_tools.closest_lang` finds the container whose BCP-47 tag is closest to the requested language. When no tag is within a distance of 10, there is no matching container and the result is `None`.
 
 ---
 
