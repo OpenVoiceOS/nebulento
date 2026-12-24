@@ -31,7 +31,7 @@ print(sorted(container.registered_intents["hi"]))
 | `[word]` | An optional word or phrase |
 | `{name}` | A named slot |
 | `{{name}}` | The same as `{name}` |
-| `:0` | A slot named `word0`. The next `:0` in the line is `word1`. |
+| `:0` | In `add_intent` only: a slot named `word0`. The next `:0` in the line is `word1`. |
 
 The expansion comes from `expand` in `ovos-spec-tools`. A line that breaks the grammar stays as one literal sentence, and the log shows a warning. Unbalanced brackets, two slots with no word between them, and a line that is only a slot are such lines.
 

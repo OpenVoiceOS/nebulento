@@ -28,7 +28,7 @@ ruff check .                                                    # lint.yml
 python3 docs/check_examples.py                                  # docs tables against the source
 ```
 
-`ovoscope.yml` installs the latest prereleases of `ovoscope` and the plugins.
+`ovoscope.yml` installs the latest prerelease of `ovoscope`, then tests the checkout of this repository.
 
 ## Other checks on a pull request
 
@@ -44,7 +44,8 @@ python3 docs/check_examples.py                                  # docs tables ag
 - Do not edit `nebulento/version.py`.
 - An entity registered as `<skill_id>:<name>_<md5>` must fill the slot `{name}` (`test/test_entity_dealias_regression.py`).
 - `detach_skill` for `cal` must not remove the intents of `calendar` (`test/test_detach_skill_prefix.py`).
-- Change the tables in `docs/` and `README.md` with the code. `docs/check_examples.py` compares them.
+- Change the tables in `docs/` and `README.md` with the code. `docs/check_examples.py` compares many of their names and defaults with the source.
+- Check these by hand: prose cells, the `Data it reads` and `Extra setting` columns, the `compare.py` rows, the template grammar table and the match result table in `docs/ovos-plugin.md`.
 - The Python blocks of the docs use only strings that a test also uses. The same script checks this.
 
 ## Facts that are easy to miss

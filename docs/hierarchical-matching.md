@@ -38,7 +38,7 @@ The container builds the domain classifier from the sentences of each domain. It
 | `remove_domain_intent(domain_name, intent_name)` | Removes an intent from a domain |
 | `remove_domain_entity(domain_name, entity_name)` | Removes an entity from a domain |
 | `remove_domain(domain_name)` | Removes a domain with all its data |
-| `calc_domain(query)` | Returns the best domain |
+| `calc_domain(query)` | Returns a [result](intent-api.md#result-fields) whose `name` is the best domain, or `None` |
 | `calc_intent(query, domain=None)` | Returns the best intent |
 | `slot_names(intent_name)` | Lists the slot names of an intent |
 
