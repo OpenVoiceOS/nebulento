@@ -12,7 +12,7 @@ The scripts in `benchmark/` measure accuracy and query time on labelled utteranc
 
 ## Run
 
-Run these commands in a clone of the repository. The `benchmark` extra builds `fann2` 1.0.7 from source. First install `swig`, the FANN development files and the Python development files. On Debian these are the packages `swig`, `libfann-dev` and `python3-dev`.
+Run these commands in a clone of the repository. The `benchmark` extra builds `fann2` 1.0.7 from source. First install a C/C++ compiler, `swig`, the FANN development files and the Python development files. On Debian these are the packages `build-essential`, `swig`, `libfann-dev` and `python3-dev`.
 
 ```bash
 uv venv

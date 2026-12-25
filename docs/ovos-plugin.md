@@ -70,7 +70,7 @@ The plugin takes only one intent for each utterance. When step 4 or 5 removes it
 | `skill_id` | The part of the intent name before `:` |
 | `utterance` | The utterance that matched |
 
-`match_data` maps a slot name to the list of values that the plugin found, for example `{"song": ["rock"]}`. A value that comes from the context is one string, for example `{"song": "jazz"}`.
+`match_data` maps a slot name to the list of values that the plugin found, for example `{"song": ["rock"]}`. The plugin does not put a value from the context in a list. It returns the value as the context holds it, for example `{"song": "jazz"}`.
 
 ## Languages
 
