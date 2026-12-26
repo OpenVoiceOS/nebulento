@@ -1,142 +1,95 @@
 # Nebulento
 
-Nebulento is a fuzzy-matching intent parser built on [rapidfuzz](https://github.com/maxbachmann/rapidfuzz).
+<!-- agent-hint
+covers: what nebulento is, the install line, the mycroft.conf settings, one library example, the page index
+source: pyproject.toml, nebulento/opm.py, nebulento/container.py, test/test_nebulento.py
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-Nebulento finds the closest matching intent by comparing an utterance against all training sentences with a configurable fuzzy similarity strategy. It handles spelling errors, word-order variation, contractions, and natural phrasing that exact-match parsers miss. Use it for small-to-medium intent sets: dozens to hundreds of training sentences per intent.
-
----
+Nebulento is a fuzzy intent parser built on [rapidfuzz](https://github.com/maxbachmann/rapidfuzz). It compares an utterance with the example sentences of each intent and gives each intent a score. It has no training step. It is a Python library and an [OpenVoiceOS](https://openvoiceos.org) pipeline plugin.
 
 ## Install
 
-```bash
-pip install nebulento
-```
-
-For the OVOS pipeline plugin:
+The stable release on PyPI, 0.1.0, does not have `HierarchicalIntentContainer` or the hierarchical plugin. These pages describe the prereleases, so install one.
 
 ```bash
-pip install "nebulento[ovos]"
+uv pip install --prerelease=allow "nebulento[ovos]"
 ```
 
----
+Run this command in the environment that runs OpenVoiceOS, then restart OpenVoiceOS. For the library only, install `nebulento` without the `[ovos]` extra.
 
-## Quick start
+## Configuration
 
-```python
-from nebulento import IntentContainer, MatchStrategy
+Nebulento is not in the default OpenVoiceOS pipeline. Add one or more of these stage ids to `intents.pipeline` in `mycroft.conf`.
 
-container = IntentContainer(fuzzy_strategy=MatchStrategy.TOKEN_SET_RATIO)
-
-container.add_intent("hello", ["hello", "hi", "how are you", "what's up"])
-container.add_intent("buy", ["buy {item}", "purchase {item}", "get {item} for me"])
-container.add_entity("item", ["milk", "cheese"])
-
-container.calc_intent("hello")
-# {'name': 'hello', 'conf': 1.0, 'entities': {}, 'best_match': 'hello',
-#  'utterance': 'hello', 'utterance_consumed': 'hello', 'utterance_remainder': '',
-#  'match_strategy': 'TOKEN_SET_RATIO'}
-
-container.calc_intent("buy milk")
-# {'name': 'buy', 'conf': 0.719, 'entities': {'item': ['milk']},
-#  'best_match': 'buy {item}', ...}
-```
-
-### Template syntax
-
-| Syntax | Meaning |
+| Stage id | The stage accepts a score above |
 |---|---|
-| `(one\|of\|these)` | Alternation. Expands to one variant per combination |
-| `[optional]` | Optional word or phrase |
-| `{entity}` | Capture group. Matched against registered entity samples |
+| `ovos-nebulento-pipeline-plugin-high` | `conf_high` |
+| `ovos-nebulento-pipeline-plugin-medium` | `conf_med` |
+| `ovos-nebulento-pipeline-plugin-low` | `conf_low` |
 
----
+The `pipeline` list in your file replaces the default list, so keep the other stages in it.
 
-## Match strategies
-
-Choose a strategy via `IntentContainer(fuzzy_strategy=MatchStrategy.X)`.
-
-| Strategy | Best for | FP risk |
-|---|---|---|
-| `DAMERAU_LEVENSHTEIN_SIMILARITY` | Spelling errors, lowest false-positive rate | Low, **default** |
-| `RATIO` | Highest recall and F1, fast | High |
-| `TOKEN_SET_RATIO` | Natural phrasing, word-order variation | High |
-| `TOKEN_SORT_RATIO` | Same words, different order | High |
-| `PARTIAL_RATIO` | Substring presence. Avoid for intent gating | Very high |
-
-See [docs/strategies.md](docs/strategies.md) for the full comparison table and benchmark rows.
-
----
-
-## OVOS pipeline plugin
-
-Nebulento ships as an OVOS pipeline plugin (`ovos-nebulento-pipeline-plugin`).
+`ovos-core` gives the plugin the section that has the plugin id as its name. It does not give the plugin a section named `intents.nebulento`.
 
 ```json
 {
   "intents": {
-    "pipeline": [
-      "ovos-nebulento-pipeline-plugin"
-    ]
-  }
-}
-```
-
-Configure the fuzzy strategy and confidence thresholds:
-
-```json
-{
-  "intents": {
-    "nebulento": {
-      "strategy": "TOKEN_SET_RATIO",
+    "ovos-nebulento-pipeline-plugin": {
+      "strategy": "DAMERAU_LEVENSHTEIN_SIMILARITY",
       "conf_high": 0.95,
-      "conf_med":  0.80,
-      "conf_low":  0.50
+      "conf_med": 0.8,
+      "conf_low": 0.5,
+      "max_words": 50
     }
   }
 }
 ```
 
-Entry point: `nebulento.opm:NebulentoPipeline`
+| Key | Default | Effect |
+|---|---|---|
+| `strategy` | `DAMERAU_LEVENSHTEIN_SIMILARITY` | The [match strategy](docs/strategies.md). An unknown name gives the default and a warning. |
+| `conf_high` | `0.95` | The `-high` stage accepts a score above this value. |
+| `conf_med` | `0.8` | The `-medium` stage accepts a score above this value. |
+| `conf_low` | `0.5` | The `-low` stage accepts a score above this value. |
+| `max_words` | `50` | The plugin ignores an utterance that has this number of words or more. |
 
----
+In the `conf_*` keys and in `max_words`, the value `0` gives the default.
+
+A second plugin, `ovos-nebulento-hierarchical-pipeline-plugin`, selects a skill first and then an intent of that skill. See [Hierarchical matching](docs/hierarchical-matching.md).
+
+## Example
+
+```python
+from nebulento import IntentContainer
+
+container = IntentContainer()
+container.add_intent("hello", ["hello", "hi", "how are you", "what's up"])
+container.add_intent("buy", ["buy {item}", "purchase {item}", "get {item}", "get {item} for me"])
+container.add_entity("item", ["milk", "cheese"])
+
+result = container.calc_intent("hello")
+print(result["name"], result["conf"])  # hello 1.0
+
+result = container.calc_intent("buy milk")
+print(result["name"], result["entities"])  # buy {'item': ['milk']}
+```
+
+`calc_intent` has no threshold. It returns the best intent even when the score is low, so check `result["conf"]`.
 
 ## Documentation
 
-| Page | Description |
+| Page | What you get there |
 |---|---|
-| [Quickstart](docs/quickstart.md) | 5-minute guide: intents, entities, strategies |
-| [Intent API](docs/intent-api.md) | Full `IntentContainer` and `HierarchicalIntentContainer` reference |
-| [Match Strategies](docs/strategies.md) | All 9 strategies with benchmark data and decision table |
-| [Template Syntax](docs/template-syntax.md) | `(a\|b)`, `[opt]`, `{slot}`, `:0` padatious syntax, expansion rules |
-| [Entity Extraction](docs/entity-extraction.md) | Registration, confidence boost, result fields |
-| [Normalisation](docs/normalisation.md) | Apostrophes, whitespace, case handling |
-| [Hierarchical Matching](docs/hierarchical-matching.md) | `HierarchicalIntentContainer` two-stage matching |
-| [OVOS Pipeline Plugin](docs/ovos-plugin.md) | Bus events, confidence tiers, comparison with Padatious |
-| [Configuration](docs/configuration.md) | All config keys with types, defaults, and effect |
-| [Benchmark](docs/benchmark.md) | Full accuracy results across all strategies |
-| [Troubleshooting](docs/troubleshooting.md) | False positives, low recall, entity issues, lru_cache gotchas |
-
----
-
-## Benchmark
-
-Benchmarked on two OpenVoiceOS datasets: [`intents-for-eval`](https://huggingface.co/datasets/OpenVoiceOS/intents-for-eval) and [`massive`](https://huggingface.co/datasets/OpenVoiceOS/massive-templates). Results below are `intents-for-eval` (1750 utterances, 50 intents, 1700 match / 50 off-topic):
-
-| Engine | Accuracy | Precision | Recall | F1 | False positives | Median |
-|---|---|---|---|---|---|---|
-| padaos (regex) | 51.4% | **99.9%** | 50.0% | 0.666 | **1 / 50** | **0.39 ms** |
-| padatious (neural) | 66.1% | 99.7% | 65.2% | 0.789 | 3 / 50 | 3.6 ms |
-| nebulento `ratio` | **72.9%** | 96.9% | **74.5%** | **0.842** | 40 / 50 | 4.0 ms |
-| nebulento `damerau-levenshtein` | 69.2% | 98.6% | 69.3% | 0.814 | 17 / 50 | 10 ms |
-
-```bash
-python benchmark/compare.py          # both datasets
-python benchmark/compare.py massive  # one dataset
-```
-
-See [docs/benchmark.md](docs/benchmark.md) for both datasets, all nine strategies, and the hierarchical variant.
-
----
+| [OVOS pipeline plugin](docs/ovos-plugin.md) | What the plugin matches, its bus messages and its limits |
+| [Templates and entities](docs/template-syntax.md) | The template grammar, slots, entity values and normalisation |
+| [Python API](docs/intent-api.md) | `IntentContainer`, the result fields and intent gating |
+| [Match strategies](docs/strategies.md) | The values of `MatchStrategy` |
+| [Hierarchical matching](docs/hierarchical-matching.md) | Skill first, then intent |
+| [Benchmark](docs/benchmark.md) | How to compare the strategies and other engines |
+| [OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/nebulento/) | Where Nebulento fits in OpenVoiceOS |
 
 ## Credits
 
@@ -153,8 +106,6 @@ European Commission's [Next Generation Internet](https://ngi.eu) programme, unde
 the aegis of [DG Communications Networks, Content and Technology](https://commission.europa.eu/about-european-commission/departments-and-executive-agencies/communications-networks-content-and-technology_en)
 under grant agreement No [101135429](https://cordis.europa.eu/project/id/101135429).
 
----
-
 ## License
 
-Apache 2.0
+[Apache 2.0](LICENSE.md)
