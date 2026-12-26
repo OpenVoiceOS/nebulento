@@ -59,7 +59,7 @@ A spelling error lowers the score but can stay above a threshold. With the templ
 7. It fills slots from the session context.
 8. The stage returns a match when the score is above its threshold.
 
-The plugin takes only one intent for each utterance. When step 4 or 5 removes it, the plugin does not try the second best intent for that utterance.
+The plugin takes only one intent for each utterance. When step 4 or 5 removes it, the plugin does not try the second best intent for that utterance ([issue #65](https://github.com/OpenVoiceOS/nebulento/issues/65)).
 
 ## What the plugin returns
 
@@ -115,7 +115,7 @@ On `mycroft.skills.train`, the plugin sends `mycroft.skills.trained` at once. A 
 - It does not read the phrases that suppress an intent, from the `.blacklist` file of an intent.
 - It does not read the keywords of a `.required` file.
 - A slot gets no value from free text. See [entity values](template-syntax.md#entity-values).
-- The flat plugin keeps one entity for each name, for all skills. When two skills register `item`, only the first set of values stays.
+- The flat plugin keeps one entity for each name, for all skills. When two skills register `item`, only the first set of values stays ([issue #64](https://github.com/OpenVoiceOS/nebulento/issues/64)).
 
 ## When nothing matches
 

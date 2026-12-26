@@ -58,8 +58,8 @@ print(container.calc_intent("buy milk")["entities"])  # {'item': ['milk']}
 print(container.calc_intent("buy beer")["entities"])  # {}
 ```
 
-- The search is a substring search. The value `green` is also found in `evergreen`.
-- When two values overlap in the utterance, Nebulento does not find both.
+- The search is a substring search. The value `green` is also found in `evergreen` ([issue #66](https://github.com/OpenVoiceOS/nebulento/issues/66)).
+- When two values of the same entity overlap in the utterance, Nebulento does not find both ([issue #66](https://github.com/OpenVoiceOS/nebulento/issues/66)).
 - The result gives each slot a list of values.
 - Entity names are stored in lowercase.
 
