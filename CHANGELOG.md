@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.8a2](https://github.com/OpenVoiceOS/nebulento/tree/0.10.8a2) (2026-12-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/nebulento/compare/0.10.8a1...0.10.8a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#67](https://github.com/OpenVoiceOS/nebulento/pull/67) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.10.8a1](https://github.com/OpenVoiceOS/nebulento/tree/0.10.8a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/nebulento/compare/0.10.7a1...0.10.8a1)
